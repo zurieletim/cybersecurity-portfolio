@@ -30,6 +30,43 @@ The project involved deploying public and private EC2 instances within a custom 
 - Linux command-line interface
 
 ## Network Architecture
+```mermaid
+flowchart TD
+    A["Administrator - MacBook"] -->|"SSH TCP 22"| B["Internet Gateway - My-IGW01"]
+
+    subgraph AWS["AWS Cloud - Stockholm eu-north-1"]
+        subgraph VPC["My-VPC01 - 10.0.0.0/16"]
+            subgraph PUB["Public Subnet - 10.0.1.0/24"]
+                C["Public Route Table"]
+                D["Public EC2 - Bastion Host<br/>10.0.1.46"]
+                E["Public-SG01<br/>SSH from authorised IP"]
+                C --> D
+                E -.- D
+            end
+
+            subgraph PRIV["Private Subnet - 10.0.2.0/24"]
+                F["Private Route Table<br/>Local Route Only"]
+                G["Private EC2<br/>10.0.2.87<br/>No Public IP"]
+                H["Private-SG01<br/>SSH and ICMP from Public-SG01"]
+                F --> G
+                H -.- G
+            end
+
+            D -->|"SSH ProxyJump - TCP 22"| G
+            D -->|"ICMP - Internal Ping"| G
+        end
+    end
+
+    B --> C
+    G -.->|"No Internet Exit Route"| I["Internet Access Blocked"]
+
+    style PUB fill:#e8f5e9,stroke:#2e7d32,color:#000
+    style PRIV fill:#e3f2fd,stroke:#1565c0,color:#000
+    style VPC fill:#fff8e1,stroke:#ef6c00,color:#000
+    style D fill:#ffcc80,stroke:#ef6c00,color:#000
+    style G fill:#ffcc80,stroke:#ef6c00,color:#000
+    style I fill:#ffebee,stroke:#c62828,color:#000
+```
 
 | Component | Configuration |
 |---|---|
