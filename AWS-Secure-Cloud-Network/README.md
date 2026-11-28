@@ -175,6 +175,60 @@ These issues were resolved through systematic troubleshooting, configuration ver
 - Network troubleshooting
 - Security testing and validation
 
+
+## Project Evidence
+
+The following screenshots demonstrate the successful deployment, configuration, troubleshooting and security testing of the AWS cloud network.
+
+### 1. Network Infrastructure
+
+| Evidence | Description |
+|---|---|
+| [VPC Configuration](screenshots/01-vpc-config.png) | Custom Virtual Private Cloud configuration |
+| [VPC Resource Map](screenshots/02-resource-map.png) | Public and private network architecture |
+| [Private Route Table](screenshots/03-privateRT.png) | Internal network routing and internet isolation |
+| [Public Route Table](screenshots/04-publicRT.png) | Internet gateway and local routing configuration |
+| [EC2 Instances](screenshots/05-ec2-instance.png) | Successful deployment of public and private servers |
+
+### 2. Network Security
+
+| Evidence | Description |
+|---|---|
+| [Public Security Group](screenshots/06-public-security-group.png) | Restricted administrative SSH access |
+| [Private Security Group](screenshots/07-private-security-group.png) | Controlled internal server access |
+
+### 3. Connectivity and Secure Remote Access
+
+| Evidence | Description |
+|---|---|
+| [Public EC2 SSH Access](screenshots/08-ssh-public-ec2.png) | Successful remote Linux administration |
+| [Public Internet Connectivity](screenshots/09-public-internet-connectivity.png) | Successful ICMP and HTTPS connectivity |
+| [SSH ProxyJump](screenshots/10-ssh-proxyjump.png) | Secure access to the private server through the bastion host |
+| [Private Internet Isolation](screenshots/11-private-internet-isolation.png) | Validation of restricted internet connectivity |
+
+### 4. Security Control Testing
+
+| Evidence | Description |
+|---|---|
+| [ICMP Rule Removed](screenshots/12a-icmp-rule-removed.png) | Removal of the inbound ICMP permission |
+| [ICMP Traffic Blocked](screenshots/12b-icmp-blocked.png) | Validation of firewall restrictions |
+| [SSH While ICMP Blocked](screenshots/13-ssh-while-icmp-blocked.png) | Confirmation that authorised SSH access remained available |
+| [ICMP Connectivity Restored](screenshots/14-icmp-restored.png) | Successful restoration of permitted network traffic |
+
+### Security Testing Results
+
+| Security Test | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| Public EC2 internet access | Allowed | Successful | PASS |
+| Private EC2 internet access | Blocked | Connection timed out | PASS |
+| SSH through bastion host | Allowed | Successful | PASS |
+| ICMP with inbound rule removed | Blocked | 100% packet loss | PASS |
+| SSH while ICMP is blocked | Allowed | Successful | PASS |
+| ICMP after rule restoration | Allowed | 0% packet loss | PASS |
+
+[View all project screenshots](screenshots/)
+
+
 ## Conclusion
 
 This project strengthened my practical understanding of cloud networking and cybersecurity by applying networking and security principles within a real AWS environment.
