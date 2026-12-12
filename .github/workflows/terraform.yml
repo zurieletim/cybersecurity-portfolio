@@ -1,0 +1,61 @@
+name: Terraform DevSecOps Pipeline
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'AWS-Terraform-Pipeline/**'
+      - '.github/workflows/terraform.yml'
+
+  pull_request:
+    paths:
+      - 'AWS-Terraform-Pipeline/**'
+      - '.github/workflows/terraform.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform-checks:
+    name: Terraform Validation
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: AWS-Terraform-Pipeline
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.5
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Init
+        run: terraform init -backend=false
+
+      - name: Terraform Validate
+        run: terraform validate
+
+  security-scan:
+    name: Checkov Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Checkov
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: AWS-Terraform-Pipeline
+          framework: terraform
+          soft_fail: false
